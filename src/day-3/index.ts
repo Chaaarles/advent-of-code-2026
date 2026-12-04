@@ -67,10 +67,16 @@ const findSquares = (forest: Forest, rotated: boolean = false) => {
   return squares;
 };
 
+const safeCheck = (point: Point, forest: Forest): boolean => {
+  const line = forest[point.y];
+  if (line === undefined) return false;
+  return line[point.x] === true;
+};
+
 const checkTree = (x: number, y: number, forest: Forest): number => {
   const treesOnYLevel: number[] = [];
   for (let i = x + 1; i < forest[y]!.length; i++) {
-    if (forest[y]![i]) {
+    if (safeCheck({ x: i, y }, forest)) {
       treesOnYLevel.push(i);
     }
   }
@@ -83,7 +89,9 @@ const checkTree = (x: number, y: number, forest: Forest): number => {
       return;
     }
 
-    const isSquare = forest[y2]![x]! && forest[y2]![x2]!;
+    const third: Point = { x, y: y2 };
+    const fourth: Point = { x: x2, y: y2 };
+    const isSquare = safeCheck(third, forest) && safeCheck(fourth, forest);
     if (isSquare) {
       squares++;
     }
@@ -109,7 +117,7 @@ const checkTreeWithRotation = (
   const potentialCorners: Point[] = [];
   for (let y2 = y; y2 <= Math.min(y + x, forest.length - 1); y2++) {
     for (let x2 = x + 1; x2 < forest[y2]!.length; x2++) {
-      if (forest[y2]![x2]!) {
+      if (safeCheck({ x: x2, y: y2 }, forest)) {
         potentialCorners.push({ x: x2, y: y2 });
       }
     }
@@ -128,12 +136,6 @@ const checkTreeWithRotation = (
   });
 
   return squares;
-};
-
-const safeCheck = (point: Point, forest: Forest): boolean => {
-  const line = forest[point.y];
-  if (line === undefined) return false;
-  return line[point.x] === true;
 };
 
 const part2: Solution = (input: string): number => {
