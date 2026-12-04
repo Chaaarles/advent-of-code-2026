@@ -1,7 +1,7 @@
-﻿import type { Solution } from "../types.js";
+﻿import type {ExamplePair, Solution} from "../types.js";
 import { readInput } from "../utilities.js";
 
-const part1Examples: { input: string; result: number }[] = [
+const part1Examples: ExamplePair[] = [
   { input: "obbvb", result: 16 },
   { input: "roygbv", result: 11 },
   { input: "vbgyor", result: 30 },
