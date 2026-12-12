@@ -15,8 +15,8 @@ const part1: Solution = (input: string): number => {
 };
 
 const instructionLength = (barcode: Colour[]): number => {
-  let instructionLength = 1;
-  while (!isSolvedAtLength(barcode, instructionLength++)) {}
+  let instructionLength = 0;
+  while (!isSolvedAtLength(barcode, ++instructionLength)) {}
 
   return instructionLength;
 };
